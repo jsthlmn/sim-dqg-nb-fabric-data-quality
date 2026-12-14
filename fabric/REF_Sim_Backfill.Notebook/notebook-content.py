@@ -43,6 +43,8 @@ df = standardize_columns(df).withColumn("LOAD_TS", F.lit(datetime.now().isoforma
 df.write.mode("overwrite").option("overwriteSchema", "true").saveAsTable("dbo.SimBackfill")
 display(df)
 
+df = spark.createDataFrame([(1, "asset_a"), (2, "asset_b"), (3, "asset_c"), (4, "asset_d")], ["id", "asset_name"])
+
 # METADATA ********************
 
 # META {
