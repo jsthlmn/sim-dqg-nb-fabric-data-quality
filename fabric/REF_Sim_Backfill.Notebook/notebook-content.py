@@ -38,7 +38,7 @@
 
 # REF_Sim_Backfill - write sample reference data to the default lakehouse
 from datetime import datetime
-df = spark.createDataFrame([(1, "asset_a"), (2, "asset_b"), (3, "asset_c")], ["id", "asset_name"])
+df = spark.createDataFrame([(1, "asset_a"), (2, "asset_b"), (3, "asset_c"), (4, "asset_d")], ["id", "asset_name"])
 df = standardize_columns(df).withColumn("LOAD_TS", F.lit(datetime.now().isoformat()))
 df.write.mode("overwrite").option("overwriteSchema", "true").saveAsTable("dbo.SimBackfill")
 display(df)
